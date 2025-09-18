@@ -1,0 +1,288 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>QuizBox — эвент-агентство</title>
+  <link rel="stylesheet" href="styles.css"/>
+ <style>
+  :root{
+  --bg:#fbfbfd;
+  --main:#0f1724;
+  --accent:#ff6b6b;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --glass: rgba(15,23,36,0.04);
+  --container:1100px;
+  font-family: Inter, Roboto, system-ui, Arial, sans-serif;
+  color-scheme: light;
+  color:var(--main);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background: linear-gradient(180deg,#ffffff 0%, #f7fafc 100%);
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* wrapper */
+.wrapper{display:flex;flex-direction:column;min-height:100vh}
+
+/* header */
+.site-header{background:transparent;padding:18px 0;position:sticky;top:0;z-index:50}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:700;font-size:20px;color:var(--main);text-decoration:none}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
+.nav-list a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+.nav-list a:hover{background:var(--glass);color:var(--main)}
+
+/* hero */
+.hero{padding:60px 0}
+.hero-inner{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+.hero-text h1{font-size:34px;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 18px}
+.hero-cta{display:flex;gap:12px}
+.card-illustration{
+  height:240px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#ff9a9a);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:48px;
+  box-shadow:0 10px 30px rgba(15,23,36,0.08);
+}
+
+/* buttons */
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;border:0;font-weight:600}
+.btn-primary{background:var(--main);color:#fff}
+.btn-ghost{background:transparent;color:var(--main);border:1px solid rgba(15,23,36,0.06)}
+
+/* sections */
+section{padding:40px 0}
+h2{margin:0 0 8px;font-size:22px}
+.section-sub{color:var(--muted);margin:0 0 18px}
+
+/* services */
+.services-list{list-style:none;padding:0;display:flex;gap:16px}
+.service-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,36,0.04);flex:1}
+.service-card h3{margin:0 0 8px}
+
+/* events */
+.events-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.event{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(15,23,36,0.03)}
+.event-meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+.event-type{background:rgba(255,107,107,0.12);padding:4px 8px;border-radius:8px;color:var(--accent);font-weight:600;font-size:13px}
+.link-more{display:inline-block;margin-top:10px;color:var(--accent);text-decoration:none;font-weight:600}
+
+/* team */
+.team-list{list-style:none;padding:0;display:flex;gap:12px}
+.team-member{display:flex;gap:12px;align-items:center;background:var(--card);padding:12px;border-radius:10px;flex:1}
+.avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#ffd9d9,#ffbcbc);display:flex;align-items:center;justify-content:center;font-weight:700;color:#7f1d1d}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:360px 1fr;gap:20px}
+.contact-card{background:var(--card);padding:16px;border-radius:12px}
+.contact-form{background:var(--card);padding:16px;border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.contact-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--main)}
+.contact-form input,.contact-form textarea{padding:10px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);font-size:14px}
+
+/* footer */
+.site-footer{margin-top:auto;padding:22px 0;border-top:1px solid rgba(15,23,36,0.03)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.social-list{list-style:none;padding:0;margin:0;display:flex;gap:12px}
+/* small screens */
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .team-list{flex-direction:column}
+  .services-list{flex-direction:column}
+}
+</style>
+</head>
+
+
+<body>
+  <div class="wrapper">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#">QuizBox</a>
+        <nav aria-label="Главное меню">
+          <ul class="nav-list">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#events">Мероприятия</a></li>
+            <li><a href="#team">Команда</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>Организация квизов и тематических вечеров</h1>
+            <p class="lead">QuizBox — проводим командные игры, корпоративы и вечеринки. Интерактивно. Весело. Профессионально.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#services">Наши услуги</a>
+              <a class="btn btn-ghost" href="#events">Ближайшие события</a>
+            </div>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">
+            <!-- декоративный блок, можно заменить картинкой -->
+            <div class="card-illustration">QUIZ</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="services container">
+        <h2>Услуги</h2>
+        <p class="section-sub">Подбор формата, ведущие, вопросы и полная организация</p>
+
+        <ul class="services-list">
+          <li class="service-card">
+            <h3>Квизы</h3>
+            <p>Интеллектуальные командные игры с ведущим, вопросами и подсчётом очков.</p>
+          </li>
+          <li class="service-card">
+            <h3>Корпоративы</h3>
+            <p>Тематические вечера для компаний: тимбилдинг, конкурсы, викторины.</p>
+          </li>
+          <li class="service-card">
+            <h3>Онлайн-формат</h3>
+            <p>Проведение интерактивных квизов через Zoom/Meet с поддержкой платформы для ответов.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- EVENTS -->
+      <section id="events" class="events container">
+        <h2>Ближайшие мероприятия</h2>
+        <p class="section-sub">Выбери и зарегистрируйся</p>
+
+        <ul class="events-grid">
+          <li class="event">
+            <div class="event-meta">
+              <time datetime="2025-10-05">5 октября 2025</time>
+              <span class="event-type">Открытый квиз</span>
+            </div>
+            <h3>Ночной городской квиз</h3>
+            <p>Командная игра с 40 вопросами по разным темам. Призы для победителей.</p>
+            <a class="link-more" href="#">Зарегистрироваться</a>
+          </li>
+
+          <li class="event">
+            <div class="event-meta">
+              <time datetime="2025-10-12">12 октября 2025</time>
+              <span class="event-type">Корпоратив</span>
+            </div>
+            <h3>Тимбилдинг «Quiz & Fun»</h3>
+            <p>Индивидуальная программа: конкурсы, командные задания, награждение.</p>
+            <a class="link-more" href="#">Запросить подробности</a>
+          </li>
+
+          <li class="event">
+            <div class="event-meta">
+              <time datetime="2025-10-19">19 октября 2025</time>
+              <span class="event-type">Онлайн</span>
+            </div>
+            <h3>Викторина «Знаешь ли ты?» (онлайн)</h3>
+            <p>Участвуют игроки со всего мира. Формат — быстрые раунды и медиапоказ.</p>
+            <a class="link-more" href="#">Участвовать</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- TEAM -->
+      <section id="team" class="team container">
+        <h2>Команда</h2>
+        <p class="section-sub">Ведущие и организаторы</p>
+
+> D:
+<ul class="team-list">
+          <li class="team-member">
+            <div class="avatar" aria-hidden="true">А</div>
+            <div class="member-info">
+              <h4>Алексей Иванов</h4>
+              <p class="role">Ведущий, сценарист</p>
+            </div>
+          </li>
+          <li class="team-member">
+            <div class="avatar" aria-hidden="true">М</div>
+            <div class="member-info">
+              <h4>Мария Ким</h4>
+              <p class="role">Продюсер событий</p>
+            </div>
+          </li>
+          <li class="team-member">
+            <div class="avatar" aria-hidden="true">И</div>
+            <div class="member-info">
+              <h4>Игорь Салтов</h4>
+              <p class="role">Техническая поддержка</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact container">
+        <h2>Контакты</h2>
+        <p class="section-sub">Свяжись с нами и закажи мероприятие</p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Запись и общие вопросы</h3>
+            <ul class="contact-list">
+              <li>Тел: <a href="tel:+77001234567">+7 (700) 123-45-67</a></li>
+              <li>Email: <a href="mailto:hello@quizbox.example">hello@quizbox.example</a></li>
+              <li>Адрес: г. Астана, ул. Примерная, 5</li>
+            </ul>
+          </div>
+
+          <form class="contact-form" action="#" method="post" aria-label="Форма записи">
+            <label>
+              <span>Имя</span>
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              <span>Телефон или email</span>
+              <input type="text" name="contact" required />
+            </label>
+            <label>
+              <span>Сообщение</span>
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Отправить</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> QuizBox — эвент-агентство</p>
+        <ul class="social-list" aria-label="Социальные сети">
+          <li><a href="#" aria-label="Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="VK">VK</a></li>
+          <li><a href="#" aria-label="Telegram">Telegram</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // автоматическая подстановка текущего года
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
